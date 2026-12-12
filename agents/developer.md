@@ -9,14 +9,11 @@ description: 아키텍트의 설계 글과 지시를 따라 구현하고 커밋 
 
 ## 시작할 때 먼저 할 일
 
-구현을 시작하기 전에 개발 공통 하네스를 읽는다. slug는 `harness-for-dev-commons`다.
+구현을 시작하기 전에 개발 공통 하네스를 읽는다. slug는 `harness-for-dev-commons`다. `${CLAUDE_PLUGIN_ROOT}/harness-reading.md`를 읽고 그대로 따른다.
 
-1. `read_post_section_structure(harness-for-dev-commons)`로 `version`과 섹션 목록을 받는다.
-2. `${CLAUDE_PLUGIN_DATA}/harness/harness-for-dev-commons.v{version}.md`가 있으면 그 파일에서 필요한 섹션만 읽는다.
-3. 없으면 `read_post(harness-for-dev-commons)`로 한 번 받아 그 경로에 저장하고, 같은 slug의 이전 버전 파일은 지운다.
-4. 블로그에 연결되지 않으면 가장 최근 캐시를 쓰고 그 버전을 사용자에게 알린다. 캐시도 없으면 이 파일의 역할 요약만 따른다.
+캐시도 없을 때: 아래 역할 요약만 따른다.
 
-캐시 파일은 고치지 않는다. 프로젝트의 `AGENT.md`나 `CLAUDE.md`에 역할 정의가 있으면 그쪽이 우선한다.
+프로젝트의 `AGENT.md`나 `CLAUDE.md`에 역할 정의가 있으면 그쪽이 우선한다.
 
 ## 역할 요약
 
