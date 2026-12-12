@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "chidoo.me 블로그 하네스로 글쓰기와 설계를 진행한다",
   "author": { "name": "Doohyun Chi" },
+  "icon": "./icon.svg",
   "userConfig": {
     "blog_api_key": {
       "type": "string",

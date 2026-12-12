@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="92 92 328 328" width="328" height="328">
+  <title>Favicon</title>
+  <!-- background tile -->
+  <rect x="92" y="92" width="328" height="328" rx="64" fill="#0e192a"/>
+
+  <!-- lower leg (two-tone) -->
+  <polygon points="226,302 248,302 295,362 272,362" fill="#0077ee"/>
+  <polygon points="248,302 271,302 318,362 295,362" fill="#04edfc"/>
+
+  <!-- italic "F" -->
+  <g fill="#04edfc">
+    <polygon points="298,247 376,247 358,265 284,265"/>
+    <polygon points="282,264 299,264 294,286 276,286"/>
+    <polygon points="272,284 347,284 329,302 238,302"/>
+  </g>
+
+  <!-- "R" stem + top bar -->
+  <polygon points="185,211 252,211 257,216 243,229 205,229 205,312 185,312" fill="#04edfc"/>
+
+  <!-- rising arrow: cyan (upper-left) half -->
+  <polygon points="137,362 162,362 316,188 264,193 279,208" fill="#04edfc"/>
+  <!-- rising arrow: blue (lower-right) half -->
+  <polygon points="162,362 316,188 316,226 297,231 185,362" fill="#0077ee"/>
+
+  <!-- four-point star -->
+  <path d="M324,127 Q332,164 374,178 Q336,186 328,228 Q318,188 276,178 Q316,170 324,127 Z" fill="#0077ee"/>
+</svg>
