@@ -1,0 +1,8 @@
+{
+  "name": "chidoo",
+  "description": "chidoo.me 블로그 하네스 플러그인",
+  "owner": { "name": "Doohyun Chi" },
+  "plugins": [
+    { "name": "chidoo-harness", "source": "./" }
+  ]
+}

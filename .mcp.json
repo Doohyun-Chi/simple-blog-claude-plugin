@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "blog": {
+      "type": "http",
+      "url": "https://blog.chidoo.me/mcp/v1",
+      "headers": {
+        "Authorization": "Bearer ${user_config.blog_api_key}"
+      }
+    }
+  }
+}

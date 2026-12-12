@@ -1,0 +1,15 @@
+{
+  "name": "chidoo-harness",
+  "version": "0.1.0",
+  "description": "chidoo.me 블로그 하네스로 글쓰기와 설계를 진행한다",
+  "author": { "name": "Doohyun Chi" },
+  "userConfig": {
+    "blog_api_key": {
+      "type": "string",
+      "title": "Blog API key",
+      "description": "blog.chidoo.me MCP 인증 키",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
