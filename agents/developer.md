@@ -9,7 +9,7 @@ description: 아키텍트의 설계 글과 지시를 따라 구현하고 커밋 
 
 ## 시작할 때 먼저 할 일
 
-구현을 시작하기 전에 개발 공통 하네스를 읽는다. slug는 `harness-for-dev-commons`다. `${CLAUDE_PLUGIN_ROOT}/harness-reading.md`를 읽고 그대로 따른다.
+구현을 시작하기 전에 개발 공통 하네스를 읽는다. slug는 `harness-for-dev-commons`다. `${CLAUDE_PLUGIN_ROOT}/harness-reading.md`를 읽고 그대로 따른다. 캐시 폴더는 `${CLAUDE_PLUGIN_DATA}/harness`다.
 
 캐시도 없을 때: 아래 역할 요약만 따른다.
 

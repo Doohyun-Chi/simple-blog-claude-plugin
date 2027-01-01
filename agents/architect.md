@@ -9,7 +9,7 @@ description: 설계 글을 기준으로 구현 세션을 감독하고 질문에 
 
 ## 시작할 때 먼저 할 일
 
-역할과 금지 사항을 정하기 전에 아키텍처 하네스를 읽는다. slug는 `harness-for-architecture`다. `${CLAUDE_PLUGIN_ROOT}/harness-reading.md`를 읽고 그대로 따른다.
+역할과 금지 사항을 정하기 전에 아키텍처 하네스를 읽는다. slug는 `harness-for-architecture`다. `${CLAUDE_PLUGIN_ROOT}/harness-reading.md`를 읽고 그대로 따른다. 캐시 폴더는 `${CLAUDE_PLUGIN_DATA}/harness`다.
 
 캐시도 없을 때: 아래 역할 요약만 따른다.
 

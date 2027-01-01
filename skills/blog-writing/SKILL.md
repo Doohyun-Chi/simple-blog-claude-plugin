@@ -9,7 +9,7 @@ description: chidoo.me 블로그 글을 초안으로 쓰거나 교정·요약·�
 
 ## 1. 하네스 읽기
 
-slug는 `harness-for-writing`이다. `${CLAUDE_PLUGIN_ROOT}/harness-reading.md`를 읽고 그대로 따른다. 작업에 필요한 섹션만 읽는다.
+slug는 `harness-for-writing`이다. `${CLAUDE_PLUGIN_ROOT}/harness-reading.md`를 읽고 그대로 따른다. 캐시 폴더는 `${CLAUDE_PLUGIN_DATA}/harness`다. 작업에 필요한 섹션만 읽는다.
 
 캐시도 없을 때의 최소 규칙: 평서체로 간결하게 쓰고, 새 글은 항상 draft로 저장한다.
 
