@@ -2,6 +2,7 @@
 """Wait for a person's answer to a decision of a blog post, then exit.
 
 Usage: watch_decisions.py SLUG AFTER
+       watch_decisions.py --check     prints "set" or "unset" for BLOG_MCP_KEY, and sends nothing
 
 Made for Claude Code's Monitor tool: every line on stdout wakes the agent and goes into its context. So only ids, known
 enum values and fixed texts are printed, never a text from the server, and never the key.
@@ -175,6 +176,9 @@ def watch(slug, cursor, key, base, interval, duration):
 
 
 def main(argv, env, interval=INTERVAL, duration=DURATION):
+    if argv == ["--check"]:
+        say("set" if env.get("BLOG_MCP_KEY", "").strip() else "unset")
+        return 0
     try:
         if len(argv) != 2 or not argv[0] or not re.fullmatch(r"[0-9]{1,18}", argv[1]):
             raise Stop("usage: watch_decisions.py SLUG AFTER, where AFTER is an event id or 0")

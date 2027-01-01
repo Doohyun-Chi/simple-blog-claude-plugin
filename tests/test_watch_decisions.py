@@ -174,6 +174,12 @@ class WatchTest(unittest.TestCase):
             self.assertEqual(1, self.run_watch(blog.base, after=after)[0])
         self.assertEqual([], blog.requests)
 
+    def test_check_prints_only_whether_the_key_is_set(self):
+        for env, expected in (({"BLOG_MCP_KEY": KEY}, "set\n"), ({"BLOG_MCP_KEY": " "}, "unset\n"), ({}, "unset\n")):
+            with self.subTest(expected), contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(0, watch_decisions.main(["--check"], env))
+                self.assertEqual(expected, out.getvalue())
+
     def test_as_a_process(self):
         """The real entry point. The proxy in the environment must not get the key of a plain http request."""
         proxy = self.blog(500)

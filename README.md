@@ -29,16 +29,37 @@ claude.ai에 blog 커넥터가 연결되어 있으면 같은 도구가 두 벌�
 
 에이전트가 설계 글에 PENDING 결정을 남기면, 글의 ADR 화면에서 승인하거나 철회했을 때 에이전트가 알아차리게 할 수 있습니다. 에이전트가 `scripts/watch_decisions.py`를 Monitor 도구로 띄워 30초마다, 최대 30분 동안 확인합니다. Python 3.9 이상이 필요합니다.
 
-Claude Code는 플러그인에 저장한 `Blog API key`를 이 스크립트에 넘겨주지 않습니다. 같은 키를 환경 변수로 넣고 그 터미널에서 Claude Code를 시작합니다.
+키는 환경 변수 `BLOG_MCP_KEY`로 넣습니다. 변수를 넣은 터미널에서 Claude Code를 시작합니다.
+
+### macOS: 키체인에 보관하기
+
+한 번 저장해 두면 매번 붙여 넣지 않아도 됩니다. 명령을 실행하면 키를 두 번 묻습니다. 입력한 키는 화면과 셸 기록에 남지 않습니다.
+
+```sh
+security add-generic-password -U -a "$USER" -s blog-mcp-key -w
+```
+
+불러올 때는 다음 줄을 `~/.zshrc`에 넣거나, Claude Code를 시작할 터미널에서만 실행합니다.
+
+```sh
+export BLOG_MCP_KEY="$(security find-generic-password -s blog-mcp-key -w)"
+```
+
+- 블로그에서 키를 갱신했으면 저장 명령을 다시 실행합니다. `-U`가 이전 키를 덮어씁니다. 그다음 새 터미널에서 불러오고 Claude Code를 다시 시작합니다.
+- 지울 때는 `security delete-generic-password -s blog-mcp-key`를 씁니다.
+
+### 다른 운영체제, 또는 한 번만 쓸 때
 
 ```sh
 read -rs BLOG_MCP_KEY && export BLOG_MCP_KEY   # 키를 붙여 넣고 Enter. 화면과 셸 기록에 남지 않습니다
 claude
 ```
 
-- `BLOG_MCP_KEY`는 그 세션에서 실행하는 모든 명령이 읽을 수 있습니다.
+### 알아 둘 것
+
+- 변수를 넣은 터미널에서 시작한 모든 프로그램이 키를 읽을 수 있습니다. Claude Code가 실행하는 명령도 마찬가지입니다. `~/.zshrc`에 넣으면 모든 터미널이 그렇습니다.
 - `BLOG_BASE_URL`로 블로그 주소를 바꿉니다. 기본값은 `https://blog.chidoo.me`이고, `http`는 localhost만 됩니다. 이 변수는 스크립트에만 쓰이고 blog MCP 서버의 주소는 바꾸지 않습니다.
-- 변수를 넣지 않아도 플러그인의 나머지는 그대로 동작합니다. 웹에서 답한 뒤 콘솔에서 알려 주면 됩니다.
+- **알려진 제약:** `BLOG_MCP_KEY`가 없으면 자동 알림은 꺼집니다. Claude Code가 플러그인이나 MCP 설정에 저장한 키를 Monitor 스크립트에 넘겨주지 않기 때문입니다. 플러그인의 나머지는 그대로 동작하고, 웹에서 답한 뒤 콘솔에서 알려 주면 됩니다.
 
 테스트: `python3 -m unittest discover -s tests`
 
