@@ -22,8 +22,25 @@ claude.ai에 blog 커넥터가 연결되어 있으면 같은 도구가 두 벌�
 
 ## 사용
 
-- 스킬: `/blog-harness:blog-writing`, `/blog-harness:architecture-design`
+- 스킬: `/blog-harness:blog-writing`, `/blog-harness:architecture-design`, `/blog-harness:decision-watch`
 - 에이전트: `claude --agent blog-harness:architect`, `claude --agent blog-harness:developer`
+
+## 웹에서 한 결정으로 에이전트 깨우기 (선택)
+
+에이전트가 설계 글에 PENDING 결정을 남기면, 글의 ADR 화면에서 승인하거나 철회했을 때 에이전트가 알아차리게 할 수 있습니다. 에이전트가 `scripts/watch_decisions.py`를 Monitor 도구로 띄워 30초마다, 최대 30분 동안 확인합니다. Python 3.9 이상이 필요합니다.
+
+Claude Code는 플러그인에 저장한 `Blog API key`를 이 스크립트에 넘겨주지 않습니다. 같은 키를 환경 변수로 넣고 그 터미널에서 Claude Code를 시작합니다.
+
+```sh
+read -rs BLOG_MCP_KEY && export BLOG_MCP_KEY   # 키를 붙여 넣고 Enter. 화면과 셸 기록에 남지 않습니다
+claude
+```
+
+- `BLOG_MCP_KEY`는 그 세션에서 실행하는 모든 명령이 읽을 수 있습니다.
+- `BLOG_BASE_URL`로 블로그 주소를 바꿉니다. 기본값은 `https://blog.chidoo.me`이고, `http`는 localhost만 됩니다. 이 변수는 스크립트에만 쓰이고 blog MCP 서버의 주소는 바꾸지 않습니다.
+- 변수를 넣지 않아도 플러그인의 나머지는 그대로 동작합니다. 웹에서 답한 뒤 콘솔에서 알려 주면 됩니다.
+
+테스트: `python3 -m unittest discover -s tests`
 
 설계 글: https://blog.chidoo.me/post/architecture-for-blog-harness-plugin
 
