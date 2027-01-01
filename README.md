@@ -16,6 +16,28 @@ Claude Code 세션에서 실행합니다.
 - 설치 후 Claude Code를 다시 시작합니다.
 - 키를 바꿀 때는 `/plugin configure blog-harness@chidoo`를 씁니다.
 
+## 업데이트
+
+터미널에서 두 명령을 순서대로 실행하고 Claude Code를 다시 시작합니다. 첫 명령을 빼면 새 버전을 찾지 못합니다.
+
+```sh
+claude plugin marketplace update chidoo
+claude plugin update blog-harness@chidoo
+```
+
+0.1.0에서 올리면 스킬 `decision-watch`와 `worklog`가 추가됩니다. 둘이 쓰는 스크립트에는 다음이 필요합니다.
+
+| 스크립트 | Python | 환경 변수 | 네트워크 |
+| --- | --- | --- | --- |
+| `watch_decisions.py` (웹 결정 알림, 선택) | 3.9 이상 | `BLOG_MCP_KEY` | 블로그. 기본값은 운영 주소 `https://blog.chidoo.me` |
+| `session_usage.py` (작업 시간과 토큰) | 3.9 이상 | 없음 | 쓰지 않음 |
+
+`python3` 명령으로 실행하며, 따로 설치할 패키지는 없습니다.
+
+## 하네스 캐시
+
+블로그에서 읽은 하네스는 플러그인 데이터 폴더(`~/.claude/plugins/data/` 아래)에 버전별로 저장해 다시 씁니다. Claude Code가 `~/.claude` 아래를 민감한 경로로 다루므로 저장할 때 권한을 물을 수 있습니다. 거절해도 동작하지만, 다음 세션에서 하네스 전체를 다시 받습니다.
+
 ## claude.ai 블로그 커넥터를 이미 쓰는 경우
 
 claude.ai에 blog 커넥터가 연결되어 있으면 같은 도구가 두 벌이 됩니다. `/mcp`에서 플러그인의 `blog` 서버를 끄세요.
@@ -29,7 +51,7 @@ claude.ai에 blog 커넥터가 연결되어 있으면 같은 도구가 두 벌�
 
 에이전트가 설계 글에 PENDING 결정을 남기면, 글의 ADR 화면에서 승인하거나 철회했을 때 에이전트가 알아차리게 할 수 있습니다. 에이전트가 `scripts/watch_decisions.py`를 Monitor 도구로 띄워 30초마다, 최대 30분 동안 확인합니다. Python 3.9 이상이 필요합니다.
 
-키는 환경 변수 `BLOG_MCP_KEY`로 넣습니다. 변수를 넣은 터미널에서 Claude Code를 시작합니다.
+키는 환경 변수 `BLOG_MCP_KEY`로 넣습니다. 플러그인 설정에 넣은 것과 같은 키지만, 설정의 키는 스크립트에 전달되지 않아 따로 넣어야 합니다. 변수를 넣은 터미널에서 Claude Code를 시작합니다.
 
 ### macOS: 키체인에 보관하기
 
