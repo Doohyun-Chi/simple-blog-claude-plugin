@@ -7,7 +7,8 @@ The range is [since, until): a second run with --since set to the last endedDate
 Until is now when left out. The session is the one that runs the script, from CLAUDE_CODE_SESSION_ID.
 
 It reads the session's transcript and those of its subagents, and sends nothing. Only ids, times, numbers and model names
-are printed, never a text of the transcript. Waits of 2 minutes or more inside the range are named on stderr. The transcript format is internal to Claude Code and may change.
+are printed, never a text of the transcript. Waits of 2 minutes or more inside the range are named on stderr. The
+transcript format is internal to Claude Code and may change.
 
 Exit code: 0 with JSON on stdout, 1 with a reason on stderr, 2 for wrong arguments.
 """

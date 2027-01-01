@@ -21,7 +21,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/session_usage.py" --since '{since}'
 ```
 
 - 출력한 JSON의 모든 필드를 그대로 `record_work`(`kind`: `AGENT`)에 넣고, `stage`, `summary`, `agentName`, `refs`만 직접 쓴다. 숫자를 고치거나 더하지 않는다.
-- 저장되면 출력의 `endedDate`가 다음 `since`다. 기억나지 않으면 `read_worklog`에서 `sessionId`가 같은 마지막 AGENT 항목의 `endedDate`를 쓴다.
+- 저장되면 출력의 `endedDate`가 다음 `since`다. 기억나지 않으면 `read_worklog`에서 자기 `agentName`으로 된 마지막 AGENT 항목의 `endedDate`를 쓴다. 그 값은 오프셋 없는 한국 시간이므로 끝에 `+09:00`을 붙인다.
 - `Note: nothing happened from A to B.`가 나오고 그동안 사람의 결정, 승인, 확인, 리뷰를 기다렸으면 한 번에 기록하지 않는다. `--until 'A'`로 앞부분을, `--since 'B'`로 뒷부분을 따로 기록한다. 한 항목으로 덮으면 블로그가 그 기다림을 찾지 못한다. 오래 도는 도구를 기다린 것이면 나누지 않는다.
 - `record_work`가 겹친다고 거절하면 이미 저장됐을 수 있다. `read_worklog`로 확인한다.
 - `Nothing to record: …`가 나오거나 스크립트를 실행할 수 없으면 숫자를 지어내지 않는다. 이유를 사용자에게 알리고 어떻게 할지 묻는다. 나눈 앞부분에 모델 호출이 없다는 이유면 그 부분만 건너뛴다.
