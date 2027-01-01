@@ -1,6 +1,6 @@
 {
   "name": "blog-harness",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "chidoo.me 블로그 하네스로 글쓰기와 설계를 진행한다",
   "author": { "name": "Doohyun Chi" },
   "icon": "./icon.svg",

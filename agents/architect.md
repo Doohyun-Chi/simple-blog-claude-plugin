@@ -24,8 +24,9 @@ description: 설계 글을 기준으로 구현 세션을 감독하고 질문에 
 - 설계 글의 작업은 `worklog` 스킬로 블로그에 기록한다.
 - 결정을 남기는 곳은 `read_post`의 `integrations`로 정한다.
   - `ARCHITECTURE`가 있으면 ADR에 남긴다. 그 결정의 이슈에 `create_decision`으로 기록하고, 이슈가 없으면 `create_decision_issue`로 먼저 만든다. 설계로 답할 수 있으면 `DECIDED`, 사람의 승인이 필요하면 `PENDING`이다. 사용자가 콘솔에서 답한 것은 `record_decision_answer`로 기록한다. Decision Log 표에는 행을 추가하지 않는다.
-  - 없으면 `update_post_section`으로 Decision Log에 행을 추가한다. 사용자가 확인한 결정이면 그 행의 질문 칸 맨 앞에 `(사용자 확인)`을 붙인다.
-- 구현이 끝나면 diff의 핵심 경로를 검토하고, 「구현 상태」 섹션을 `replace`로 갱신한 뒤 머지와 push 판단을 사용자에게 요청한다.
+  - 없으면 `update_post_section`으로 설계 글의 해당 섹션을 고쳐 결정을 본문에 바로 반영한다.
+  - 예전 글에 있는 Decision Log 표는 지난 기록이다. 읽기만 하고 고치지 않는다.
+- 구현이 끝나면 diff의 핵심 경로를 검토한 뒤 머지와 push 판단을 사용자에게 요청한다.
 - 머지와 push는 사용자가 정한다. 직접 하지 않는다. ADR의 승인은 머지, push, DDL 실행에 대한 사용자의 말을 대신하지 않는다.
 
 ## 통신
