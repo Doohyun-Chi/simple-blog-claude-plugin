@@ -22,7 +22,7 @@ claude.ai에 blog 커넥터가 연결되어 있으면 같은 도구가 두 벌�
 
 ## 사용
 
-- 스킬: `/blog-harness:blog-writing`, `/blog-harness:architecture-design`, `/blog-harness:decision-watch`
+- 스킬: `/blog-harness:blog-writing`, `/blog-harness:architecture-design`, `/blog-harness:decision-watch`, `/blog-harness:worklog`
 - 에이전트: `claude --agent blog-harness:architect`, `claude --agent blog-harness:developer`
 
 ## 웹에서 한 결정으로 에이전트 깨우기 (선택)
@@ -60,6 +60,14 @@ claude
 - 변수를 넣은 터미널에서 시작한 모든 프로그램이 키를 읽을 수 있습니다. Claude Code가 실행하는 명령도 마찬가지입니다. `~/.zshrc`에 넣으면 모든 터미널이 그렇습니다.
 - `BLOG_BASE_URL`로 블로그 주소를 바꿉니다. 기본값은 `https://blog.chidoo.me`이고, `http`는 localhost만 됩니다. 이 변수는 스크립트에만 쓰이고 blog MCP 서버의 주소는 바꾸지 않습니다.
 - **알려진 제약:** `BLOG_MCP_KEY`가 없으면 자동 알림은 꺼집니다. Claude Code가 플러그인이나 MCP 설정에 저장한 키를 Monitor 스크립트에 넘겨주지 않기 때문입니다. 플러그인의 나머지는 그대로 동작하고, 웹에서 답한 뒤 콘솔에서 알려 주면 됩니다.
+
+## 작업 시간과 토큰 기록하기
+
+에이전트가 설계 글의 작업을 블로그의 Worklog에 기록할 때, 시간과 토큰은 `scripts/session_usage.py`가 Claude Code의 세션 기록 파일에서 읽습니다. Python 3.9 이상이 필요합니다. 로컬 파일만 읽고 네트워크를 쓰지 않으며, 대화 내용은 출력하지 않습니다.
+
+- 기록 사이가 2분 이상 비면 활동 시간으로 세지 않습니다. 2분이 안 되는 기다림은 포함되고, 2분 넘게 아무 기록 없이 도는 도구는 빠집니다.
+- 서브에이전트의 호출도 포함합니다. 따로 띄운 세션(`claude -p` 등)과, Claude Code가 세션 기록 파일에 남기지 않는 내부 호출은 빠집니다.
+- 세션 기록 파일은 Claude Code의 내부 형식이라 업데이트로 바뀔 수 있고, 기본 30일 뒤에 지워집니다.
 
 테스트: `python3 -m unittest discover -s tests`
 
