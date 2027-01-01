@@ -16,7 +16,7 @@ description: 운영 중인 시스템의 변경이나 큰 기능의 설계 글을
 
 ## 2. 하네스와 템플릿 읽기
 
-slug는 `harness-for-architecture`와 고른 템플릿이다. 각각에 `${CLAUDE_PLUGIN_ROOT}/harness-reading.md`를 읽고 그대로 따른다. 템플릿은 섹션 구조에 맞춰 필요한 섹션만 읽는다.
+slug는 `harness-for-architecture`와 고른 템플릿이다. 각각에 `${CLAUDE_PLUGIN_ROOT}/harness-reading.md`를 읽고 그대로 따른다. 캐시 폴더는 `${CLAUDE_PLUGIN_DATA}/harness`다. 템플릿은 섹션 구조에 맞춰 필요한 섹션만 읽는다.
 
 캐시도 없을 때의 최소 규칙: 템플릿 섹션 구조만 따라 쓰고, 모든 값을 `[확인 필요]`로 둔다.
 
